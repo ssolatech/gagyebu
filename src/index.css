@@ -328,3 +328,25 @@ html.dialog-open { overflow: hidden; }
 .dialog-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
 @keyframes pop { from { transform: scale(0.94); opacity: 0; } }
 .dialog:focus { outline: none; }
+
+/* 계산기 */
+.amount-block { display: flex; flex-direction: column; gap: 4px; }
+.amount-field.long input { font-size: 22px !important; }
+.calc-result { margin: 0; text-align: right; color: var(--accent); font-weight: 700; }
+.calc-result.error { color: var(--expense); }
+.quick-gap { flex: 1; }
+.calc-toggle.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.calc {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  padding: 8px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line);
+}
+.calc-key {
+  border: 0; border-radius: 12px; height: 46px; background: var(--surface);
+  font-size: 20px; font-weight: 500; box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.calc-key:active { transform: scale(0.96); filter: brightness(0.95); }
+.calc-key.fn { color: var(--muted); font-size: 18px; }
+.calc-key.op { color: var(--accent); font-size: 24px; background: var(--accent-soft); }
+.calc-key.op.active { background: var(--accent); color: #fff; }
+.calc-key.eq { grid-row: span 2; height: auto; background: var(--accent); color: #fff; font-size: 26px; }
