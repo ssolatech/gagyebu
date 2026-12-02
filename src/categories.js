@@ -5,7 +5,7 @@ export const CATEGORIES = {
     { name: '카페·간식', icon: '☕', color: '#b07d62' },
     { name: '교통', icon: '🚌', color: '#2a9d8f' },
     { name: '쇼핑', icon: '🛍️', color: '#e9a23b' },
-    { name: '생활', icon: '🧴', color: '#8ab17d' },
+    { name: '데이트', icon: '💕', color: '#e05297' },
     { name: '주거·통신', icon: '🏠', color: '#457b9d' },
     { name: '의료', icon: '💊', color: '#d1495b' },
     { name: '문화·여가', icon: '🎬', color: '#9b5de5' },
