@@ -2,6 +2,7 @@
 // 폰에 있는 가계부가 원본이고, 시트는 보기·백업용이다. 업로드하면 시트를 폰 내용과 똑같이 덮어쓴다.
 // 스프레드시트 이름은 '가계부'이고 탭은 내역 / 기간별 요약 / 설정 세 개다.
 import * as google from './google.js'
+import { migrateCategory } from './categories.js'
 import { inRange, periodOf, periodRange, sumBy } from './utils.js'
 
 const TITLE = '가계부'
@@ -160,11 +161,12 @@ export async function download(savedId) {
       let safeId = text(id, 64)
       if (!/^[\w-]+$/.test(safeId) || ids.has(safeId)) safeId = crypto.randomUUID()
       ids.add(safeId)
+      const kind = type === '수입' ? 'income' : 'expense'
       return {
         id: safeId,
         date: String(date),
-        type: type === '수입' ? 'income' : 'expense',
-        category: text(category, 20) || '기타',
+        type: kind,
+        category: migrateCategory(kind, text(category, 20) || '기타'),
         amount: Math.min(MAX_AMOUNT, Math.round(Number(amount))),
         method: text(method, 20),
         memo: text(memo, 60),

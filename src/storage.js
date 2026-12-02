@@ -1,6 +1,7 @@
 // 데이터 저장 담당. 가계부는 이 기기(브라우저)의 localStorage에 저장한다.
 // 인터넷이 없어도 쓰고, 구글 시트에는 사용자가 '업로드'를 누를 때만 올린다. (sheets.js)
 import { hasGoogleClient } from './google.js'
+import { migrateCategory } from './categories.js'
 
 export const cloudEnabled = hasGoogleClient
 
@@ -26,7 +27,9 @@ export function loadLedger() {
   // 저장 데이터가 깨져 있어도 앱이 멈추지 않게 형태를 확인한다.
   if (!data || typeof data !== 'object') return emptyLedger()
   const transactions = Array.isArray(data.transactions)
-    ? data.transactions.filter((t) => t && typeof t.date === 'string' && Number.isFinite(t.amount))
+    ? data.transactions
+        .filter((t) => t && typeof t.date === 'string' && Number.isFinite(t.amount))
+        .map((t) => ({ ...t, category: migrateCategory(t.type, t.category) }))
     : []
   return { transactions, settings: { ...emptyLedger().settings, ...data.settings } }
 }

@@ -4,7 +4,7 @@ export const CATEGORIES = {
     { name: '식비', icon: '🍚', color: '#e76f51' },
     { name: '카페·간식', icon: '☕', color: '#b07d62' },
     { name: '교통', icon: '🚌', color: '#2a9d8f' },
-    { name: '쇼핑', icon: '🛍️', color: '#e9a23b' },
+    { name: '쇼핑·생활', icon: '🛍️', color: '#e9a23b' },
     { name: '데이트', icon: '🧡', color: '#fb8b24' },
     { name: '주거·통신', icon: '🏠', color: '#457b9d' },
     { name: '의료', icon: '💊', color: '#d1495b' },
@@ -22,6 +22,17 @@ export const CATEGORIES = {
 }
 
 export const METHODS = ['카드', '현금', '계좌이체']
+
+// 이름이 바뀐 분류. 예전 이름으로 저장된 내역은 불러올 때 새 이름으로 옮긴다. (폰 저장 데이터, 시트 불러오기 둘 다)
+//  - 2026-12: '쇼핑'과 '생활'을 '쇼핑·생활' 하나로 합침
+const RENAMED = {
+  expense: { 쇼핑: '쇼핑·생활', 생활: '쇼핑·생활' },
+  income: {},
+}
+
+export function migrateCategory(type, name) {
+  return RENAMED[type]?.[name] ?? name
+}
 
 const FALLBACK = { icon: '📦', color: '#8d99ae' }
 
