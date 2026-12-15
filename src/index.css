@@ -17,6 +17,9 @@
   --radius: 18px;
   --shadow: 0 2px 12px rgb(20 50 35 / 0.07);
   --dim: rgb(10 20 15 / 0.45);
+  --tip-bg: #1f2a24;
+  --tip-text: #ffffff;
+  --tip-amount: #ffd25a;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -35,6 +38,9 @@
     --sat: #6aa9f0;
     --shadow: 0 2px 12px rgb(0 0 0 / 0.35);
     --dim: rgb(0 0 0 / 0.6);
+    --tip-bg: #e8efeb;
+    --tip-text: #1b221e;
+    --tip-amount: #1f7a57;
   }
 }
 
@@ -137,12 +143,17 @@ h2, h3 { margin: 0; }
 .coin-btn::after { content: ''; position: absolute; inset: -11px; }
 .coin-btn:active { transform: translateY(1px); box-shadow: none; }
 .tip {
-  position: absolute; right: 0; top: calc(100% + 10px); z-index: 20; width: max-content; max-width: 230px;
-  padding: 10px 14px; border-radius: 14px; background: var(--text); color: var(--surface);
+  position: absolute; right: -10px; top: calc(100% + 9px);
+  /* 꼬리 끝이 동전 바로 아래(1~2px)에 닿도록 */ z-index: 20; width: max-content; max-width: 230px;
+  padding: 10px 14px; border-radius: 10px; background: var(--tip-bg); color: var(--tip-text);
   font-size: 13px; line-height: 1.5; box-shadow: var(--shadow); animation: tip-in 0.15s ease-out;
 }
-.tip::before { content: ''; position: absolute; right: 5px; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: var(--text); }
-.tip strong { color: #ffd25a; font-size: 15px; }
+/* 꼬리: 말풍선과 같은 색 네모를 45° 돌려 반쯤 겹친다 (틈 안 생김) */
+.tip::before {
+  content: ''; position: absolute; right: 15px; top: -5px; width: 12px; height: 12px;
+  background: var(--tip-bg); border-radius: 2px; transform: rotate(45deg);
+}
+.tip strong { color: var(--tip-amount); font-size: 15px; }
 @keyframes tip-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .bar.big { height: 12px; }
 .summary-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
