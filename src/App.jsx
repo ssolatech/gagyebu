@@ -245,7 +245,7 @@ export default function App() {
         )}
       </nav>
 
-      <Summary transactions={periodTx} budget={ledger.settings.budget} onEditBudget={() => setEditingSettings(true)} />
+      <Summary transactions={periodTx} range={range} budget={ledger.settings.budget} onEditBudget={() => setEditingSettings(true)} />
 
       <nav className="tabs">
         <button type="button" className={tab === 'list' ? 'active' : ''} onClick={() => setTab('list')}>

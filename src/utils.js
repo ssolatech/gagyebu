@@ -45,7 +45,14 @@ export function periodOf(date, startDay = 1) {
   return date >= periodStart(month, startDay) ? month : shiftMonth(month, -1)
 }
 
-export const inRange = (date, { start, end }) => date >= start && date <= end
+// 두 날짜 사이 날 수 (끝 - 처음). 같은 날이면 0
+export function daysBetween(from, to) {
+  const [y1, m1, d1] = parts(from)
+  const [y2, m2, d2] = parts(to)
+  return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000)
+}
+
+export const inRange =(date, { start, end }) => date >= start && date <= end
 
 const md = (date) => {
   const [, m, d] = parts(date)
